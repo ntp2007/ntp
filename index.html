@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WildAtlas — Cổng thông tin bách khoa tương tác về thế giới động vật hoang dã với hình ảnh thực tế, công cụ so sánh loài, lưu yêu thích và tin tức bảo tồn.">
+  <title>WildAtlas — Khám Phá Thế Giới Động Vật Hoang Dã</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Lora:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+
+  <header class="site-header">
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+    <nav class="navbar container" aria-label="Điều hướng chính">
+      <a href="#top" class="brand" aria-label="WildAtlas Trang chủ">
+        <svg class="brand-icon" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true" focusable="false">
+          <circle cx="18" cy="18" r="16" fill="currentColor" opacity="0.15"/>
+          <path d="M18 7c-3.5 3.6-5.5 7.4-5.5 11.2 0 3.7 2.4 6.8 5.5 6.8s5.5-3.1 5.5-6.8C23.5 14.4 21.5 10.6 18 7z" fill="currentColor"/>
+          <path d="M18 12v14M18 17l3.2-2.5M18 20.5l-3.2-2.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">WildAtlas</span>
+      </a>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="favorites-nav-btn"
+          class="icon-btn badge-btn"
+          aria-label="Xem các loài đã lưu yêu thích"
+          title="Danh sách yêu thích">
+          <span aria-hidden="true">♥</span>
+          <span id="favorites-count-badge" class="count-pill">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="compare-nav-btn"
+          class="icon-btn badge-btn"
+          aria-label="Mở bảng so sánh các loài"
+          title="So sánh loài">
+          <span aria-hidden="true">⇄</span>
+          <span id="compare-count-badge" class="count-pill">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Chuyển đổi giao diện sáng tối"
+          aria-pressed="false"
+          title="Đổi giao diện Sáng / Tối">
+          <span class="theme-icon-sun" aria-hidden="true">☀</span>
+          <span class="theme-icon-moon" aria-hidden="true">☾</span>
+        </button>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="icon-btn menu-toggle"
+          aria-label="Mở menu điều hướng"
+          aria-expanded="false"
+          aria-controls="nav-menu">
+          <span class="hamburger-line" aria-hidden="true"></span>
+          <span class="hamburger-line" aria-hidden="true"></span>
+          <span class="hamburger-line" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="#explorer" class="nav-link">Khám phá</a></li>
+        <li><a href="#gallery" class="nav-link">Thư viện ảnh</a></li>
+        <li><a href="#habitats" class="nav-link">Hệ sinh thái</a></li>
+        <li><a href="#stories" class="nav-link">Bảo tồn</a></li>
+        <li><a href="#quiz" class="nav-link">Đố vui</a></li>
+        <li><a href="#contribute" class="nav-link nav-cta">Đề xuất loài</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero">
+      <div class="hero-backdrop-wrap">
+        <img
+          src="./assets/images/hero-wildlife.jpg"
+          alt="Cuộc di cư của đàn linh dương đầu bò trên thảo nguyên Serengeti, Tanzania"
+          class="hero-bg-img"
+          width="1400"
+          height="933"
+          loading="eager">
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-overlay-content">
+        <div class="hero-text-box">
+          <p class="eyebrow">Cổng thông tin thiên nhiên &amp; sinh học</p>
+          <h1 class="hero-title">Khám phá thế giới động vật qua ảnh chụp thực tế</h1>
+          <p class="hero-subtitle">
+            Tra cứu hồ sơ sinh học, so sánh đặc điểm giữa các loài, lưu bộ sưu tập yêu thích và cập nhật kiến thức bảo tồn theo chuẩn Sách Đỏ IUCN.
+          </p>
+
+          <form id="hero-search-form" class="hero-quick-search" role="search" aria-label="Tìm kiếm nhanh loài động vật">
+            <label for="hero-search-input" class="sr-only">Nhập tên loài động vật</label>
+            <input
+              type="search"
+              id="hero-search-input"
+              placeholder="Tìm nhanh: Hổ, Cá voi, Gấu Bắc Cực, Rồng Komodo..."
+              maxlength="80"
+              autocomplete="off">
+            <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+          </form>
+
+          <div class="hero-cta-group">
+            <a href="#explorer" class="btn btn-light">Xem toàn bộ danh mục</a>
+            <button type="button" id="random-species-hero-btn" class="btn btn-ghost">🎲 Khám phá ngẫu nhiên</button>
+            <a href="#quiz" class="btn btn-ghost">Thử thách kiến thức</a>
+          </div>
+        </div>
+
+        <dl class="hero-stats">
+          <div class="stat-item">
+            <dt>Hồ sơ loài</dt>
+            <dd id="stat-species-count">12 loài</dd>
+          </div>
+          <div class="stat-item">
+            <dt>Hệ sinh thái</dt>
+            <dd>4 vùng lớn</dd>
+          </div>
+          <div class="stat-item">
+            <dt>Ảnh thực tế</dt>
+            <dd>Wikimedia</dd>
+          </div>
+          <div class="stat-item">
+            <dt>Kỷ lục Quiz</dt>
+            <dd id="hero-best-score">0 / 6</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="gallery" class="section container" aria-labelledby="gallery-heading">
+      <div class="section-header section-header-row">
+        <div>
+          <p class="section-kicker">Khoảnh khắc tự nhiên</p>
+          <h2 id="gallery-heading" class="section-title">Thư viện ảnh nổi bật</h2>
+          <p class="section-desc">Những bức ảnh chụp tự nhiên ghi lại vẻ đẹp hoang dã trên khắp các châu lục.</p>
+        </div>
+        <div class="carousel-controls">
+          <span id="spotlight-counter" class="spotlight-counter" aria-live="polite">1 / 6</span>
+          <button type="button" id="carousel-autoplay-btn" class="icon-btn" aria-pressed="true" aria-label="Tạm dừng trình chiếu tự động" title="Tạm dừng / Chạy tự động">❚❚</button>
+          <button type="button" id="carousel-prev" class="icon-btn" aria-label="Ảnh trước">‹</button>
+          <button type="button" id="carousel-next" class="icon-btn" aria-label="Ảnh tiếp theo">›</button>
+        </div>
+      </div>
+
+      <div class="spotlight-carousel" aria-roledescription="carousel" aria-label="Ảnh động vật tiêu biểu">
+        <div class="spotlight-stage">
+          <img id="spotlight-img" src="./assets/images/tiger.jpg" alt="" width="960" height="640">
+          <div class="spotlight-overlay">
+            <div class="spotlight-meta">
+              <span id="spotlight-badge" class="badge"></span>
+              <span id="spotlight-region" class="spotlight-region"></span>
+            </div>
+            <h3 id="spotlight-title" class="spotlight-title"></h3>
+            <p id="spotlight-caption" class="spotlight-caption"></p>
+            <button type="button" id="spotlight-detail-btn" class="btn btn-primary">Mở hồ sơ loài này</button>
+          </div>
+        </div>
+        <div id="spotlight-dots" class="spotlight-dots" role="tablist" aria-label="Chọn ảnh nổi bật"></div>
+      </div>
+    </section>
+
+    <section id="explorer" class="section section-alt" aria-labelledby="explorer-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Danh mục sinh học</p>
+          <h2 id="explorer-heading" class="section-title">Tra cứu &amp; So sánh động vật</h2>
+          <p class="section-desc">Lọc theo nhóm lớp, môi trường sống, mức độ bảo tồn, sắp xếp kết quả hoặc chọn tối đa 3 loài để so sánh.</p>
+        </div>
+
+        <div class="filter-panel" role="region" aria-label="Bộ lọc và sắp xếp động vật">
+          <div class="search-row">
+            <div class="search-field-wrap">
+              <label for="search-input" class="sr-only">Tìm kiếm động vật</label>
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="Tìm theo tên tiếng Việt, tên khoa học, khu vực phân bố..."
+                maxlength="80"
+                autocomplete="off">
+              <button type="button" id="clear-search" class="clear-search-btn" aria-label="Xóa từ khóa tìm kiếm" hidden>✕</button>
+            </div>
+
+            <div class="select-group">
+              <div class="select-wrap">
+                <label for="habitat-filter" class="filter-label">Môi trường</label>
+                <select id="habitat-filter" class="filter-select">
+                  <option value="all">Tất cả môi trường</option>
+                  <option value="forest">Rừng nhiệt đới &amp; Núi</option>
+                  <option value="ocean">Đại dương</option>
+                  <option value="savanna">Thảo nguyên</option>
+                  <option value="polar">Núi cao &amp; Vùng cực</option>
+                </select>
+              </div>
+
+              <div class="select-wrap">
+                <label for="status-filter" class="filter-label">Bảo tồn</label>
+                <select id="status-filter" class="filter-select">
+                  <option value="all">Tất cả cấp độ</option>
+                  <option value="EN">Nguy cấp (EN)</option>
+                  <option value="VU">Sắp nguy cấp (VU)</option>
+                  <option value="LC">Ít quan tâm (LC)</option>
+                </select>
+              </div>
+
+              <div class="select-wrap">
+                <label for="sort-select" class="filter-label">Sắp xếp</label>
+                <select id="sort-select" class="filter-select">
+                  <option value="default">Mặc định</option>
+                  <option value="name-asc">Tên A → Z</option>
+                  <option value="status-priority">Nguy cấp nhất trước</option>
+                  <option value="lifespan-desc">Tuổi thọ cao nhất</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-toolbar-bottom">
+            <div id="class-filters" class="chip-group" role="group" aria-label="Lọc theo nhóm lớp động vật">
+              <button type="button" class="filter-chip is-active" data-class="all" aria-pressed="true">Tất cả</button>
+              <button type="button" class="filter-chip" data-class="mammal" aria-pressed="false">Thú có vú</button>
+              <button type="button" class="filter-chip" data-class="bird" aria-pressed="false">Chim</button>
+              <button type="button" class="filter-chip" data-class="reptile" aria-pressed="false">Bò sát</button>
+              <button type="button" class="filter-chip" data-class="marine" aria-pressed="false">Sinh vật biển</button>
+            </div>
+
+            <button type="button" id="favorites-only-toggle" class="filter-chip fav-chip" aria-pressed="false">
+              ♥ Chỉ xem đã lưu
+            </button>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <p id="results-count" class="results-count" aria-live="polite"></p>
+          <div class="results-tools">
+            <button type="button" id="random-species-btn" class="btn btn-secondary btn-sm">🎲 Gợi ý 1 loài</button>
+            <button type="button" id="view-mode-toggle" class="btn btn-secondary btn-sm" aria-pressed="false">☰ Dạng danh sách</button>
+            <button type="button" id="inline-reset-btn" class="text-link-btn" hidden>Đặt lại bộ lọc</button>
+          </div>
+        </div>
+
+        <div id="animal-grid" class="animal-grid"></div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-title">Không tìm thấy loài động vật phù hợp</p>
+          <p class="empty-desc">Hãy thử đổi từ khóa tìm kiếm, tắt bộ lọc yêu thích hoặc đặt lại toàn bộ bộ lọc.</p>
+          <button type="button" id="reset-filters-btn" class="btn btn-primary">Đặt lại bộ lọc</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="habitats" class="section container" aria-labelledby="habitats-heading">
+      <div class="section-header">
+        <p class="section-kicker">Sinh cảnh tự nhiên</p>
+        <h2 id="habitats-heading" class="section-title">Các hệ sinh thái tiêu biểu</h2>
+        <p class="section-desc">Chọn một môi trường sống để lọc nhanh các loài động vật đặc trưng tại khu vực đó.</p>
+      </div>
+
+      <div class="habitat-grid">
+        <article class="habitat-card">
+          <img src="./assets/images/tiger.jpg" alt="Rừng nhiệt đới" class="habitat-thumb" width="960" height="640" loading="lazy">
+          <div class="habitat-card-body">
+            <span class="habitat-count" data-habitat-count="forest"></span>
+            <h3>Rừng nhiệt đới &amp; Núi rừng</h3>
+            <p>Nơi trú ngụ của hệ động thực vật phong phú nhất trên cạn với nhiều tầng tán rừng và nguồn thức ăn dồi dào.</p>
+            <button type="button" class="btn btn-outline habitat-filter-trigger" data-habitat="forest">Lọc loài sống tại đây</button>
+          </div>
+        </article>
+
+        <article class="habitat-card">
+          <img src="./assets/images/sea-turtle.jpg" alt="Rạn san hô đại dương" class="habitat-thumb" width="960" height="640" loading="lazy">
+          <div class="habitat-card-body">
+            <span class="habitat-count" data-habitat-count="ocean"></span>
+            <h3>Đại dương &amp; Rạn san hô</h3>
+            <p>Bao phủ hơn 70% hành tinh, là ngôi nhà của cá voi khổng lồ, cá heo thông minh và các loài rùa biển di cư.</p>
+            <button type="button" class="btn btn-outline habitat-filter-trigger" data-habitat="ocean">Lọc loài sống tại đây</button>
+          </div>
+        </article>
+
+        <article class="habitat-card">
+          <img src="./assets/images/lion.jpg" alt="Thảo nguyên Savanna" class="habitat-thumb" width="960" height="640" loading="lazy">
+          <div class="habitat-card-body">
+            <span class="habitat-count" data-habitat-count="savanna"></span>
+            <h3>Thảo nguyên Savanna</h3>
+            <p>Những đồng cỏ mênh mông với cây keo rải rác, nơi diễn ra sự cân bằng giữa động vật ăn cỏ cỡ lớn và thú săn mồi.</p>
+            <button type="button" class="btn btn-outline habitat-filter-trigger" data-habitat="savanna">Lọc loài sống tại đây</button>
+          </div>
+        </article>
+
+        <article class="habitat-card">
+          <img src="./assets/images/polar-bear.jpg" alt="Vùng băng giá Bắc Cực" class="habitat-thumb" width="960" height="640" loading="lazy">
+          <div class="habitat-card-body">
+            <span class="habitat-count" data-habitat-count="polar"></span>
+            <h3>Núi cao &amp; Vùng băng giá</h3>
+            <p>Những đỉnh núi tuyết phủ và biển băng khắc nghiệt đòi hỏi lớp lông giữ nhiệt và khả năng săn mồi bền bỉ.</p>
+            <button type="button" class="btn btn-outline habitat-filter-trigger" data-habitat="polar">Lọc loài sống tại đây</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="stories" class="section section-alt" aria-labelledby="stories-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Nhận thức &amp; Hành động</p>
+          <h2 id="stories-heading" class="section-title">Tin tức bảo tồn &amp; Sách Đỏ IUCN</h2>
+          <p class="section-desc">Tìm hiểu ý nghĩa các cấp độ bảo tồn và đọc các chuyên đề thực tiễn về bảo vệ đa dạng sinh học.</p>
+        </div>
+
+        <div class="conservation-grid">
+          <article class="status-box status-en">
+            <span class="status-pill status-pill-en">EN — Nguy cấp</span>
+            <h3>Nguy cơ tuyệt chủng rất cao</h3>
+            <p>Quần thể suy giảm nghiêm trọng do mất sinh cảnh và săn bắt trái phép, cần bảo vệ khẩn cấp trong tự nhiên.</p>
+          </article>
+
+          <article class="status-box status-vu">
+            <span class="status-pill status-pill-vu">VU — Sắp nguy cấp</span>
+            <h3>Đối mặt nguy cơ cao</h3>
+            <p>Số lượng cá thể thu hẹp dần, dễ chuyển sang mức Nguy cấp nếu áp lực môi trường và khí hậu gia tăng.</p>
+          </article>
+
+          <article class="status-box status-lc">
+            <span class="status-pill status-pill-lc">LC — Ít quan tâm</span>
+            <h3>Quần thể tương đối ổn định</h3>
+            <p>Phân bố rộng và số lượng ổn định hơn, nhưng vẫn cần giám sát liên tục trước biến đổi khí hậu.</p>
+          </article>
+        </div>
+
+        <div id="insights-panel" class="insights-grid" aria-label="Thống kê đa dạng sinh học"></div>
+
+        <div id="stories-grid" class="stories-grid"></div>
+      </div>
+    </section>
+
+    <section id="quiz" class="section container" aria-labelledby="quiz-heading">
+      <div class="quiz-wrapper">
+        <div class="section-header">
+          <p class="section-kicker">Kiểm tra kiến thức</p>
+          <h2 id="quiz-heading" class="section-title">Đố vui thế giới động vật</h2>
+          <p class="section-desc">Trả lời các câu hỏi ngẫu nhiên từ ngân hàng 16 câu về sinh học và bảo tồn. Thứ tự câu hỏi và đáp án được xáo trộn sau mỗi lượt.</p>
+        </div>
+
+        <div class="quiz-card" id="quiz-container">
+          <div class="quiz-settings">
+            <label for="quiz-count-select" class="filter-label">Số câu ngẫu nhiên mỗi lượt:</label>
+            <select id="quiz-count-select" class="filter-select quiz-count-select">
+              <option value="6">6 câu ngẫu nhiên</option>
+              <option value="8" selected>8 câu ngẫu nhiên</option>
+              <option value="12">12 câu ngẫu nhiên</option>
+              <option value="16">Tất cả 16 câu</option>
+            </select>
+          </div>
+
+          <div class="quiz-topbar">
+            <span id="quiz-progress-text" class="quiz-progress-text">Câu 1 / 8</span>
+            <span id="quiz-score-badge" class="quiz-score-badge">Điểm: 0</span>
+          </div>
+
+          <div class="quiz-progress-bar" aria-hidden="true">
+            <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+          </div>
+
+          <div id="quiz-question-view">
+            <h3 id="quiz-question" class="quiz-question"></h3>
+            <div id="quiz-options" class="quiz-options" role="group" aria-label="Các lựa chọn đáp án"></div>
+            <p id="quiz-feedback" class="quiz-feedback" aria-live="polite" hidden></p>
+            <div class="quiz-actions">
+              <button type="button" id="quiz-next-btn" class="btn btn-primary" hidden>Câu tiếp theo</button>
+            </div>
+          </div>
+
+          <div id="quiz-result-view" class="quiz-result-view" hidden>
+            <h3 id="quiz-result-title" class="quiz-result-title"></h3>
+            <p id="quiz-result-desc" class="quiz-result-desc"></p>
+            <button type="button" id="quiz-restart-btn" class="btn btn-primary">Làm lại bài kiểm tra</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contribute" class="section section-alt" aria-labelledby="contribute-heading">
+      <div class="container contribute-layout">
+        <div class="contribute-intro">
+          <p class="section-kicker">Cộng đồng yêu thiên nhiên</p>
+          <h2 id="contribute-heading" class="section-title">Đề xuất loài động vật mới</h2>
+          <p class="section-desc">
+            Bạn muốn WildAtlas bổ sung hồ sơ về một loài động vật quý hiếm hoặc đặc hữu tại Việt Nam và thế giới? Hãy gửi đề xuất cho chúng tôi.
+          </p>
+          <ul class="contribute-checklist">
+            <li>Ưu tiên các loài bản địa và loài nằm trong Sách Đỏ</li>
+            <li>Thông tin được kiểm chứng theo tài liệu sinh học</li>
+            <li>Lưu lại đóng góp trên trình duyệt để tiện theo dõi</li>
+          </ul>
+
+          <div id="saved-contributions-wrap" class="saved-contributions-wrap" hidden>
+            <h3 class="saved-contributions-title">Đề xuất gần đây của bạn</h3>
+            <ul id="saved-contributions-list" class="saved-contributions-list"></ul>
+          </div>
+        </div>
+
+        <form id="contribute-form" class="contribute-form" novalidate>
+          <div class="form-group">
+            <label for="contributor-name">Họ và tên <span class="required-mark" aria-hidden="true">*</span></label>
+            <input type="text" id="contributor-name" name="name" maxlength="60" placeholder="Ví dụ: Nguyễn Minh Phát" required>
+            <span id="error-name" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contributor-email">Email liên hệ <span class="required-mark" aria-hidden="true">*</span></label>
+            <input type="email" id="contributor-email" name="email" maxlength="100" placeholder="ban@example.com" required>
+            <span id="error-email" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="species-name">Tên loài đề xuất <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="species-name" name="species" maxlength="80" placeholder="Ví dụ: Sao la" required>
+              <span id="error-species" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="species-class">Nhóm phân loại <span class="required-mark" aria-hidden="true">*</span></label>
+              <select id="species-class" name="animalClass" required>
+                <option value="">-- Chọn nhóm --</option>
+                <option value="Thú có vú">Thú có vú</option>
+                <option value="Chim">Chim</option>
+                <option value="Bò sát">Bò sát</option>
+                <option value="Sinh vật biển">Sinh vật biển</option>
+                <option value="Lưỡng cư">Lưỡng cư</option>
+              </select>
+              <span id="error-class" class="field-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="species-notes">Đặc điểm &amp; lý do đề xuất <span class="required-mark" aria-hidden="true">*</span></label>
+            <textarea id="species-notes" name="notes" rows="4" maxlength="400" placeholder="Mô tả ngắn môi trường sống, tập tính hoặc tình trạng bảo tồn (tối thiểu 15 ký tự)..." required></textarea>
+            <span id="error-notes" class="field-error" role="alert"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Gửi đề xuất loài</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">WildAtlas</p>
+        <p class="footer-text">Nền tảng bách khoa thiên nhiên tương tác với ảnh chụp thực tế từ Wikimedia Commons, giúp lan tỏa tình yêu và ý thức bảo tồn động vật hoang dã.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Điều hướng nhanh</p>
+        <ul class="footer-links">
+          <li><a href="#explorer">Tra cứu động vật</a></li>
+          <li><a href="#gallery">Thư viện ảnh thực tế</a></li>
+          <li><a href="#habitats">Hệ sinh thái</a></li>
+          <li><a href="#stories">Tin bảo tồn &amp; IUCN</a></li>
+          <li><a href="#quiz">Đố vui tự nhiên</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Nhận bản tin thiên nhiên</p>
+        <p class="footer-text">Đăng ký nhận thông tin cập nhật về các loài mới và hoạt động bảo tồn hàng tuần.</p>
+        <form id="newsletter-form" class="newsletter-form" novalidate>
+          <label for="newsletter-email" class="sr-only">Email nhận bản tin</label>
+          <input type="email" id="newsletter-email" placeholder="Email của bạn..." maxlength="100" required>
+          <button type="submit" class="btn btn-primary">Đăng ký</button>
+        </form>
+        <p id="newsletter-status" class="newsletter-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 WildAtlas. Hình ảnh động vật thực tế từ cộng đồng Wikimedia Commons.</p>
+    </div>
+  </footer>
+
+  <!-- Thanh so sánh nổi -->
+  <div id="compare-tray" class="compare-tray" hidden>
+    <div class="container compare-tray-inner">
+      <div class="compare-tray-info">
+        <strong>So sánh loài (<span id="compare-tray-count">0</span>/3):</strong>
+        <div id="compare-tray-list" class="compare-tray-list"></div>
+      </div>
+      <div class="compare-tray-actions">
+        <button type="button" id="open-compare-modal-btn" class="btn btn-primary">So sánh ngay</button>
+        <button type="button" id="clear-compare-btn" class="btn btn-secondary">Xóa hết</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal chi tiết loài -->
+  <div id="animal-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog" role="document">
+      <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Đóng chi tiết loài">✕</button>
+      <div class="modal-body">
+        <div class="modal-media">
+          <img id="modal-image" src="" alt="" width="960" height="640">
+          <p id="modal-photo-credit" class="modal-photo-credit"></p>
+        </div>
+        <div class="modal-details">
+          <div class="modal-badges">
+            <span id="modal-class-badge" class="badge"></span>
+            <span id="modal-status-badge" class="status-pill"></span>
+          </div>
+          <h2 id="modal-title" class="modal-title"></h2>
+          <p id="modal-scientific" class="modal-scientific"></p>
+          <p id="modal-summary" class="modal-summary"></p>
+
+          <dl class="modal-specs">
+            <div>
+              <dt>Môi trường sống</dt>
+              <dd id="modal-habitat"></dd>
+            </div>
+            <div>
+              <dt>Thức ăn</dt>
+              <dd id="modal-diet"></dd>
+            </div>
+            <div>
+              <dt>Tuổi thọ</dt>
+              <dd id="modal-lifespan"></dd>
+            </div>
+            <div>
+              <dt>Kích thước / Tốc độ</dt>
+              <dd id="modal-size"></dd>
+            </div>
+            <div class="spec-full">
+              <dt>Phân bố địa lý</dt>
+              <dd id="modal-region"></dd>
+            </div>
+          </dl>
+
+          <div class="modal-fact">
+            <strong>Sự thật thú vị:</strong>
+            <span id="modal-fact-text"></span>
+          </div>
+
+          <div class="modal-actions-row">
+            <button type="button" id="modal-fav-btn" class="btn btn-outline">♥ Lưu yêu thích</button>
+            <button type="button" id="modal-compare-btn" class="btn btn-secondary">⇄ Thêm vào so sánh</button>
+            <button type="button" id="modal-copy-btn" class="btn btn-secondary">📋 Sao chép hồ sơ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal so sánh loài -->
+  <div id="compare-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" hidden>
+    <div class="modal-dialog modal-dialog-wide" role="document">
+      <button type="button" id="compare-modal-close" class="modal-close-btn" aria-label="Đóng bảng so sánh">✕</button>
+      <div class="compare-modal-content">
+        <h2 id="compare-modal-title" class="modal-title">So sánh đặc điểm sinh học</h2>
+        <p class="section-desc">Đặt tối đa 3 loài cạnh nhau để đối chiếu môi trường sống, tuổi thọ, kích thước và mức độ bảo tồn.</p>
+        <div id="compare-table-wrap" class="compare-table-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal đọc bài viết bảo tồn -->
+  <div id="story-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="story-modal-title" hidden>
+    <div class="modal-dialog" role="document">
+      <button type="button" id="story-modal-close" class="modal-close-btn" aria-label="Đóng bài viết">✕</button>
+      <div class="story-modal-body">
+        <img id="story-modal-img" src="" alt="" class="story-modal-img" width="960" height="640">
+        <span id="story-modal-tag" class="badge"></span>
+        <h2 id="story-modal-title" class="modal-title"></h2>
+        <p id="story-modal-date" class="story-modal-date"></p>
+        <div id="story-modal-paragraphs" class="story-modal-paragraphs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Nút lên đầu trang -->
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Quay lên đầu trang" hidden>↑</button>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
